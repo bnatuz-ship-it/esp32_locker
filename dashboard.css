@@ -1,13 +1,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-/* ==========================
-   1. CSS Reset & Variables
-   ========================== */
+/* ==========================================
+   1. CSS Reset & Theme Variables
+   ========================================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
+}
+
+/* Use Times New Roman when Vietnamese is active */
+html[lang="vi"],
+html[lang="vi"] body,
+html[lang="vi"] input,
+html[lang="vi"] button,
+html[lang="vi"] select,
+html[lang="vi"] textarea,
+body.lang-vi,
+body.lang-vi input,
+body.lang-vi button,
+body.lang-vi select,
+body.lang-vi textarea {
+    font-family: "Times New Roman", Times, serif;
 }
 
 :root {
@@ -16,11 +31,7 @@
     --text-color: #000000;
     --black-light-color: #928d8d;
     --border-color: #e4e9f7;
-    --toggle-color: #DDD;
-    --box1-color: #8b8bc7;
-    --box2-color: #a1a1b3;
-    --box3-color: #d3d3db;
-    --title-color: #fff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 
     --tran-03: all 0.3s ease;
     --tran-04: all 0.4s ease;
@@ -33,23 +44,29 @@ body.dark {
     --text-color: #CCC;
     --black-light-color: #928d8d;
     --border-color: #707070;
-    --toggle-color: #ddddddc4;
-    --box1-color: #3a3a3a;
-    --box2-color: #3a3a3a;
-    --box3-color: #3a3a3a;
-    --title-color: #fff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
+html,
 body {
-    min-height: 100vh;
-    background: var(--primary-color);
-    transition: var(--tran-05);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--panel-color);
+    color: var(--text-color);
+}
+
+h1,
+h2 {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 20px;
 }
 
 
-/* ==========================
+/* ==========================================
    2. Sidebar Navigation
-   ========================== */
+   ========================================== */
 nav {
     position: fixed;
     top: 0;
@@ -80,6 +97,7 @@ nav .logo-image {
 
 nav .logo-image img {
     width: 40px;
+    height: 40px;
     border-radius: 50%;
     object-fit: cover;
 }
@@ -89,6 +107,7 @@ nav .logo-name .logo_name {
     font-weight: 600;
     color: var(--text-color);
     margin-left: 10px;
+    white-space: nowrap;
     transition: var(--tran-05);
 }
 
@@ -98,11 +117,13 @@ nav.close .logo_name {
 }
 
 nav .menu-items {
-    margin-top: 40px;
-    height: calc(100% - 90px);
+    margin-top: 24px;
+    height: calc(100% - 74px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .menu-items li {
@@ -118,7 +139,8 @@ nav .menu-items {
     position: relative;
 }
 
-.nav-links li a:hover:before {
+.nav-links li a:hover:before,
+.logout li a:hover:before {
     content: "";
     position: absolute;
     left: -5px;
@@ -128,7 +150,8 @@ nav .menu-items {
     background: var(--primary-color);
 }
 
-body.dark li a:hover:before {
+body.dark .nav-links li a:hover:before,
+body.dark .logout li a:hover:before {
     background-color: var(--text-color);
 }
 
@@ -146,6 +169,7 @@ body.dark li a:hover:before {
     color: var(--black-light-color);
     font-size: 18px;
     font-weight: 800;
+    white-space: nowrap;
     transition: var(--tran-05);
 }
 
@@ -154,7 +178,6 @@ nav.close li a .link-name {
     pointer-events: none;
 }
 
-/* Update the hover selector to include logout as well */
 .nav-links li a:hover i,
 .nav-links li a:hover .link-name,
 .logout li a:hover i,
@@ -162,7 +185,6 @@ nav.close li a .link-name {
     color: var(--primary-color);
 }
 
-/* Dark mode hover support for both nav-links and logout */
 body.dark .nav-links li a:hover i,
 body.dark .nav-links li a:hover .link-name,
 body.dark .logout li a:hover i,
@@ -171,75 +193,9 @@ body.dark .logout li a:hover .link-name {
 }
 
 
-
-/* ==========================
-   3. Sidebar Footer (Logout & Mode)
-   ========================== */
-.menu-items .logout-mode {
-    border-top: 1px solid var(--border-color);
-    padding-top: 10px;
-}
-
-.menu-items .mode {
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
-}
-
-.menu-items .mode-toggle {
-    position: absolute;
-    right: 14px;
-    height: 50px;
-    min-width: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.mode-toggle .switch {
-    position: relative;
-    display: inline-block;
-    height: 22px;
-    width: 40px;
-    border-radius: 25px;
-    background-color: var(--toggle-color);
-}
-.logout li a:hover:before {
-    content: "";
-    position: absolute;
-    left: -5px;
-    height: 5px;
-    width: 5px;
-    border-radius: 50%;
-    background: var(--primary-color);
-}
-
-body.dark .logout li a:hover:before {
-    background-color: var(--text-color);
-}
-
-.switch::before {
-    content: "";
-    position: absolute;
-    left: 5px;
-    top: 50%;
-    transform: translateY(-50%);
-    height: 15px;
-    width: 15px;
-    border-radius: 50%;
-    background-color: var(--panel-color);
-    transition: var(--tran-05);
-}
-
-body.dark .switch::before {
-    left: 20px;
-}
-
-
-/* ==========================
-   4. Main Dashboard Panel
-   ========================== */
+/* ==========================================
+   3. Main Dashboard Panel Layout & Header Top
+   ========================================== */
 .dashboard {
     background-color: var(--panel-color);
     position: relative;
@@ -247,13 +203,16 @@ body.dark .switch::before {
     min-height: 100vh;
     height: auto;
     width: calc(100% - 250px);
+    max-width: calc(100% - 250px);
     padding: 10px 14px;
     transition: var(--tran-05);
+    overflow-x: hidden;
 }
 
 nav.close ~ .dashboard {
     left: 73px;
     width: calc(100% - 73px);
+    max-width: calc(100% - 73px);
 }
 
 .dashboard .top {
@@ -279,6 +238,7 @@ nav.close ~ .dashboard .top {
     color: var(--text-color);
     font-size: 26px;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 .dashboard .top .search-box {
@@ -286,7 +246,8 @@ nav.close ~ .dashboard .top {
     height: 45px;
     max-width: 600px;
     width: 100%;
-    margin: 0 30px;
+    min-width: 0;
+    margin: 0 20px;
 }
 
 .top .search-box input {
@@ -295,7 +256,7 @@ nav.close ~ .dashboard .top {
     position: absolute;
     border: 1px solid var(--border-color);
     background-color: var(--panel-color);
-    padding: 0 25px 0 50px;
+    padding: 0 16px 0 44px;
     color: var(--text-color);
     font-size: 15px;
     font-weight: 600;
@@ -305,7 +266,7 @@ nav.close ~ .dashboard .top {
 
 .top .search-box i {
     position: absolute;
-    left: 15px;
+    left: 14px;
     font-size: 22px;
     z-index: 10;
     top: 50%;
@@ -316,57 +277,1442 @@ nav.close ~ .dashboard .top {
 .top img {
     width: 40px;
     height: 40px;
+    min-width: 40px;
     border-radius: 50%;
     object-fit: cover;
+    flex-shrink: 0;
 }
 
-
-/* ==========================
-   5. Dashboard Content & Widgets
-   ========================== */
 .dashboard .dash-content {
     padding-top: 70px;
+    width: 100%;
 }
 
-.dash-content .overview {
+
+/* ==========================================
+   4. Locker Grid System
+   ========================================== */
+#relayContainer {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 1400px;
     width: 100%;
-    max-width: calc(100% - 250px);
+    margin: 20px auto;
+    justify-content: center;
+}
+
+.relay-card {
+    background: var(--panel-color);
+    color: var(--text-color);
     border: 1px solid var(--border-color);
     border-radius: 8px;
-    padding: 24px 28px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    box-sizing: border-box;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    transition: var(--tran-05);
+}
+
+.relay-card h3 {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.relay-card p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+.relay-card .relay-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.relay-card button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--tran-03);
+    flex: 1;
+}
+
+.relay-card button:hover {
+    opacity: 0.85;
+}
+
+.relay-card img {
+    width: 150px;
+    height: 150px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background-color: var(--border-color);
+    border: 1px solid var(--border-color);
+}
+
+.status-on {
+    color: #27ae60;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.status-off {
+    color: #e74c3c;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+
+/* ==========================================
+   5. Activity Log View & Controls
+   ========================================== */
+.log-controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto 14px auto;
+}
+
+.log-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.log-filter-btn {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--panel-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--tran-03);
+}
+
+.log-filter-btn:hover {
+    border-color: var(--primary-color);
+}
+
+.log-filter-btn.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+.log-search-input {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--panel-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    min-width: 220px;
+    flex: 1 1 220px;
+    max-width: 340px;
+    outline: none;
+}
+
+.log-search-input:focus {
+    border-color: var(--primary-color);
+}
+
+#logList {
+    list-style: none;
+    background: var(--panel-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 16px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: var(--tran-05);
+}
+
+.log-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-left-width: 4px;
+    border-radius: 8px;
+    background: var(--panel-color);
+}
+
+.log-item-borrow {
+    border-left-color: #27ae60;
+}
+
+.log-item-return {
+    border-left-color: #3498db;
+}
+
+.log-item-other {
+    border-left-color: var(--black-light-color);
+}
+
+.log-item-main,
+.log-item-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.log-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fff !important;
+}
+
+.log-badge-borrow {
+    background-color: #27ae60;
+}
+
+.log-badge-return {
+    background-color: #2980b9;
+}
+
+.log-badge-other {
+    background-color: #7f8c8d;
+}
+
+.log-locker {
+    color: var(--text-color);
+    font-size: 0.98rem;
+}
+
+.log-user,
+.log-qty,
+.log-time {
+    font-size: 0.88rem;
+    color: var(--black-light-color) !important;
+}
+
+.log-empty-item {
+    text-align: center;
+    padding: 16px;
+    color: var(--black-light-color) !important;
+}
+
+#exportBtn {
+    display: block;
+    margin: 15px auto;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--tran-03);
+}
+
+#exportBtn:hover {
+    opacity: 0.85;
+}
+
+
+/* ==========================================
+   6. Profile Card View
+   ========================================== */
+.profile-card-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: var(--panel-color);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    max-width: 900px;
+    width: 100%;
+    margin: 20px auto;
+    box-shadow: var(--shadow);
+}
+
+.profile-img-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.profile-img-container img {
+    width: 160px;
+    height: 160px;
+    min-width: 160px;
+    min-height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+    flex-shrink: 0;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.profile-info p {
+    font-size: 20px;
+    color: var(--text-color);
+    margin: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.45;
+}
+
+
+/* ==========================================
+   7. User List Table View
+   ========================================== */
+.user-table-container {
+    margin-top: 20px;
+    width: 100%;
+    overflow-x: auto;
+    background: var(--panel-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+#userTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    color: var(--text-color);
+}
+
+#userTable th,
+#userTable td {
+    padding: 12px 16px;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+#userTable thead tr {
+    border-bottom: 2px solid var(--border-color);
     background-color: var(--panel-color);
 }
 
-.dash-content .title {
-    display: flex;
-    align-items: center;
-    margin: 0 0 10px 0;
+#userTable tbody tr:hover {
+    background-color: rgba(131, 131, 248, 0.05);
 }
 
-.dash-content .title i {
-    position: relative;
-    height: 35px;
-    width: 35px;
-    background-color: var(--primary-color);
+
+/* ==========================================
+   8. General View Text Adaptability
+   ========================================== */
+.app-view {
+    width: 100%;
+    max-width: 100%;
+}
+
+.app-view p,
+.app-view span {
+    color: var(--text-color);
+}
+
+
+/* ==========================================
+   9. Modals (Confirm, Warning, User Edit, Login, Register, Settings)
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 1000;
+    transition: var(--tran-03);
+}
+
+.modal-content {
+    background: var(--panel-color);
+    color: var(--text-color);
+    padding: 24px 28px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: var(--tran-05);
+}
+
+.modal-content h3 {
+    color: var(--text-color);
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+}
+
+.user-edit-modal-content {
+    max-width: 450px;
+    text-align: left;
+    padding: 22px 26px;
+}
+
+.user-edit-modal-content h3 {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+#userEditForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-body-content {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.modal-body-content img,
+#modalLockerImg {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
     border-radius: 6px;
-    color: var(--title-color);
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.modal-input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.modal-input-group label {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+.modal-input-group input {
+    padding: 8px;
+    width: 120px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--panel-color);
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.modal-avatar-container {
+    text-align: center;
+    margin-bottom: 2px;
+}
+
+#editAvatarPreview {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+
+.modal-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.modal-form-group label {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.modal-form-group input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--panel-color);
+    color: var(--text-color);
+    font-size: 0.92rem;
+    outline: none;
+    transition: var(--tran-03);
+}
+
+.modal-form-group input:focus {
+    border-color: var(--primary-color);
+}
+
+.readonly-input {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 10px;
+    flex-wrap: wrap;
+}
+
+.modal-buttons button,
+.modal-buttons .btn-yes,
+.modal-buttons .btn-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    width: auto !important;
+    min-width: 96px;
+    padding: 0 18px;
+    border: none !important;
+    outline: none !important;
+    border-radius: 4px !important;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.92rem;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: var(--tran-03);
+}
+
+.btn-yes {
+    background-color: #27ae60;
+    color: #ffffff;
+}
+
+.btn-yes:hover {
+    background-color: #219653;
+}
+
+.btn-no {
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
+.btn-no:hover {
+    background-color: #c0392b;
+}
+
+#loginForm,
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+#loginBtn,
+#regSubmitBtn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+.modal-switch-text {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.modal-switch-text a {
+    color: var(--text-color);
+    font-weight: bold;
+    text-decoration: none;
+    transition: var(--tran-03);
+}
+
+.modal-switch-text a:hover {
+    text-decoration: underline;
+}
+
+.settings-modal-content {
+    max-width: 380px;
+    text-align: left;
+}
+
+.settings-modal-content h3 {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.settings-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.settings-form-group label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.settings-form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--panel-color);
+    color: var(--text-color);
+    font-size: 0.95rem;
+    outline: none;
+    cursor: pointer;
+    transition: var(--tran-03);
+}
+
+.settings-form-group select:focus {
+    border-color: var(--primary-color);
+}
+
+.settings-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.settings-close-btn {
+    padding: 9px 18px;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--tran-03);
+}
+
+.settings-close-btn:hover {
+    opacity: 0.85;
+}
+
+
+/* ==========================================
+   10. Config View & Cards Styling
+   ========================================== */
+.config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 30px;
+}
+
+.config-card {
+    background: var(--panel-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    min-width: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: var(--tran-03);
+}
+
+.config-card:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.config-card h3 {
+    text-align: center;
+    margin-bottom: 5px;
+    color: var(--text-color);
+    font-size: 1.1rem;
+}
+
+.config-img-container {
+    text-align: center;
+}
+
+.config-img-preview {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--panel-color);
+}
+
+.config-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.config-form-group label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.config-form-group input,
+.config-form-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--panel-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    outline: none;
+    transition: var(--tran-03);
+}
+
+.config-form-group input:focus,
+.config-form-group select:focus {
+    border-color: var(--primary-color);
+}
+
+.config-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+.config-readonly {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.config-save-btn {
+    margin-top: 5px;
+    padding: 10px;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--tran-03);
+}
+
+.config-save-btn:hover {
+    background-color: #219653;
+}
+
+
+/* ==========================================
+   11. Permissions View & Role Controls
+   ========================================== */
+.permissions-container {
+    margin-top: 25px;
+    background: var(--panel-color);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: var(--tran-03);
+}
+
+.permissions-container .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+#permissionsTable {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    text-align: left;
+    table-layout: fixed;
+    color: var(--text-color);
+}
+
+#permissionsTable th {
+    padding: 16px 14px;
+    border-bottom: 2px solid var(--border-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+#permissionsTable td {
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+#permissionsTable th:first-child,
+#permissionsTable td:first-child {
+    text-align: left;
+    width: 180px;
+    padding-left: 16px;
+    font-weight: 500;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+#permissionsTable th:not(:first-child),
+#permissionsTable td:not(:first-child) {
+    text-align: center;
+}
+
+#permissionsTable input[type="checkbox"] {
+    transform: scale(1.3);
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    margin: 0 auto;
+    display: block;
+}
+
+.permissions-actions {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 4px;
+}
+
+#savePermissionsBtn {
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    transition: var(--tran-03);
+}
+
+.add-role-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.add-role-input {
+    height: 38px;
+    padding: 0 12px;
+    min-width: 240px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--panel-color);
+    color: var(--text-color);
+    font-size: 14px;
+    outline: none;
+    transition: var(--tran-03);
+}
+
+.add-role-input::placeholder {
+    color: var(--black-light-color);
+}
+
+.add-role-input:focus {
+    border-color: #2ecc71;
+}
+
+.add-role-btn {
+    height: 38px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #27ae60;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.add-role-btn:hover {
+    background-color: #219150;
+}
+
+.add-role-btn:active {
+    transform: scale(0.98);
+}
+
+.delete-role-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 8px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    background: #e74c3c;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: background-color 0.2s ease;
+}
+
+.delete-role-btn:hover {
+    background: #c0392b;
+}
+
+
+/* ==========================================
+   12. Responsive Breakpoints (Tablet, Mobile & Landscape)
+   ========================================== */
+@media (max-width: 1200px) {
+    #relayContainer {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        width: 73px;
+        padding: 10px 8px;
+    }
+
+    nav .logo_name,
+    nav li a .link-name {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    nav.close {
+        width: 220px;
+        box-shadow: 4px 0 16px rgba(0, 0, 0, 0.25);
+    }
+
+    nav.close .logo_name,
+    nav.close li a .link-name {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .dashboard {
+        left: 73px;
+        width: calc(100% - 73px);
+        max-width: calc(100% - 73px);
+        padding: 10px;
+    }
+
+    .dashboard .top {
+        left: 73px;
+        width: calc(100% - 73px);
+        padding: 10px;
+    }
+
+    nav.close ~ .dashboard {
+        left: 220px;
+        width: calc(100% - 220px);
+        max-width: calc(100% - 220px);
+    }
+
+    nav.close ~ .dashboard .top {
+        left: 220px;
+        width: calc(100% - 220px);
+    }
+
+    .dashboard .top .search-box {
+        margin: 0 10px;
+        height: 40px;
+    }
+
+    .profile-card-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+        padding: 20px 14px;
+        width: 100%;
+    }
+
+    .profile-img-container img {
+        width: 100px;
+        height: 100px;
+        min-width: 100px;
+        min-height: 100px;
+    }
+
+    .profile-info {
+        width: 100%;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .profile-info p {
+        font-size: 16px;
+        width: 100%;
+    }
+
+    #relayContainer,
+    .config-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .permissions-container {
+        padding: 14px;
+    }
+}
+
+/* Compact spacing when phone is sideways (landscape with short height) */
+@media (max-height: 480px) and (orientation: landscape) {
+    nav {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    nav .menu-items {
+        margin-top: 10px;
+        height: calc(100% - 54px);
+        gap: 2px;
+    }
+
+    .menu-items li a {
+        height: 34px;
+    }
+
+    .menu-items li a i {
+        font-size: 19px;
+        min-width: 40px;
+    }
+
+    .menu-items li a .link-name {
+        font-size: 15px;
+    }
+}
+
+/* ==========================================
+   13. ESP32 Bottom-Right Toast Notifications
+   ========================================== */
+.esp-toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 340px;
+    width: calc(100% - 40px);
+    z-index: 1100;
+    pointer-events: none;
+}
+
+.esp-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--panel-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid #f39c12;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    transition: var(--tran-03);
+}
+
+.esp-toast.is-opened {
+    border-left-color: #27ae60;
+}
+
+.esp-toast-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
 }
 
-.dash-content .title .text {
-    font-size: 24px;
+.esp-toast-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(243, 156, 18, 0.25);
+    border-top-color: #f39c12;
+    border-radius: 50%;
+    animation: espSpin 0.8s linear infinite;
+}
+
+.esp-toast-check {
+    color: #27ae60;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.esp-toast-message {
+    flex: 1;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--text-color);
+}
+
+.esp-toast-close {
+    background: transparent;
+    border: none;
+    color: var(--black-light-color);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    transition: var(--tran-03);
+}
+
+.esp-toast-close:hover {
+    color: var(--text-color);
+    background: rgba(128, 128, 128, 0.15);
+}
+
+@keyframes espSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Prominent Door-Open Sensor Warning Toast */
+.esp-toast.is-sensor-warning {
+    padding: 18px 20px;
+    border: 2px solid #e74c3c;
+    border-left: 6px solid #e74c3c;
+    border-radius: 10px;
+    background: var(--panel-color);
+    box-shadow: 0 10px 28px rgba(231, 76, 60, 0.35);
+    animation: espWarningPulse 1.6s ease-in-out infinite;
+}
+
+.esp-toast.is-sensor-warning .esp-toast-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.esp-toast-warning-icon {
+    color: #e74c3c;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.esp-toast-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.esp-toast-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #e74c3c;
+    line-height: 1.25;
+}
+
+.esp-toast.is-sensor-warning .esp-toast-message {
+    font-size: 0.98rem;
     font-weight: 600;
-    color: var(--text-color);
-    margin-left: 5px;
+    line-height: 1.4;
 }
 
-.dash-content .info {
-    margin-bottom: 12px;
-    font-size: 24px;
-    color: var(--text-color);
+@keyframes espWarningPulse {
+    0%, 100% {
+        box-shadow: 0 10px 28px rgba(231, 76, 60, 0.28);
+    }
+    50% {
+        box-shadow: 0 10px 32px rgba(231, 76, 60, 0.55);
+    }
+}
+
+/* ===== QR Device Pairing (Login Modal & Profile Scanner) ===== */
+.qr-login-box {
+    margin-top: 18px;
+    padding-top: 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.qr-divider {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--black-light-color, #9e9e9e);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.qr-divider::before,
+.qr-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-color, rgba(255, 255, 255, 0.14));
+}
+
+.qr-login-hint {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-color, #e4e6eb);
+    opacity: 0.9;
+}
+
+.pc-qr-frame {
+    width: 186px;
+    height: 186px;
+    padding: 8px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.pc-qr-frame img,
+.pc-qr-frame canvas {
+    width: 170px !important;
+    height: 170px !important;
+    display: block;
+    border-radius: 4px;
+}
+
+.qr-login-status {
+    font-size: 13px;
+    color: var(--black-light-color, #b0b3b8);
+    min-height: 18px;
+}
+
+.phone-qr-box {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.qr-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.qr-action-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+.qr-action-btn:active {
+    transform: translateY(0);
+}
+
+.qr-action-btn i {
+    font-size: 18px;
+}
+
+.qr-action-btn.primary {
+    background-color: var(--primary-color, #8383f8);
+    color: #ffffff;
+}
+
+.qr-action-btn.secondary {
+    background-color: transparent;
+    color: var(--text-color, #e4e6eb);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.22));
+    padding: 7px 14px;
+    font-size: 13px;
+}
+
+.qr-action-btn.danger {
+    background-color: #e05252;
+    color: #ffffff;
+}
+
+.phone-qr-reader {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--primary-color, #8383f8);
+    background: #111111;
+}
+
+/* Warning Modal Overlay */
+#warningModal.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    animation: warningFadeIn 0.18s ease-out;
+}
+
+/* Warning Modal Card */
+#warningModal .modal-content {
+    width: 100%;
+    max-width: 380px;
+    padding: 24px 22px;
+    border-radius: 12px;
+    border: 1px solid rgba(239, 68, 68, 0.28);
+    background: var(--panel-color, var(--bg-color, #ffffff));
+    color: var(--text-color, #1e293b);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    text-align: center;
+    animation: warningPopIn 0.18s ease-out;
+}
+
+/* Warning Title with Accent Badge */
+#warningModal .modal-content h3 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ef4444;
+}
+
+#warningModal .modal-content h3::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: #ef4444;
+}
+
+/* Warning Message */
+#warningModal .modal-content p {
+    margin: 14px 0 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-color, #475569);
+    opacity: 0.9;
+}
+
+/* OK Button */
+#warningModal #warningOkBtn.btn-yes {
+    min-width: 110px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: #ef4444;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+#warningModal #warningOkBtn.btn-yes:hover {
+    background: #dc2626;
+}
+
+#warningModal #warningOkBtn.btn-yes:active {
+    transform: scale(0.97);
+}
+
+#warningModal #warningOkBtn.btn-yes:focus-visible {
+    outline: 2px solid #fca5a5;
+    outline-offset: 2px;
+}
+
+@keyframes warningFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes warningPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }

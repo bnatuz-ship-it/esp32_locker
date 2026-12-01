@@ -1,0 +1,7 @@
+Firebase host:
+fire deploy
+
+QR Server: Go to the server folder path
+node server.js
+ngrok http 3000
+

@@ -2,19 +2,502 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Acccount</title>
+    <!-- APP -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8383f8">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.2.0/css/line.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <title>Admin Dashboard Panel</title>
 </head>
 <body>
-    <form>
-        <input type="email" id="email" placeholder="Enter Your Email" required/>
-        <br>
-        <input type="password" id="password" placeholder="Enter Your Password" required/>
-        <br>
-        <input type="submit" id="login">
-    </form>
 
-    <p>Create Account <a href="register.html">Here</a></p>
-    <script type="module" src="login.js"></script>
+    <!-- Sidebar Navigation -->
+    <nav>
+        <div class="logo-name">
+            <div class="logo-image">
+                <img src="images.jpg" alt="Logo">
+            </div>
+            <span class="logo_name">CodingLab</span>
+        </div>
+
+        <div class="menu-items">
+            <!-- Navigation Links (View Switchers) -->
+            <ul class="nav-links">
+    <li>
+        <a href="#" onclick="switchView('profile-view')">
+            <i class="uil uil-user"></i>
+            <span class="link-name" data-i18n="profile">Profile</span>
+        </a>
+    </li>
+    <li>
+        <a href="#" onclick="switchView('dashboard-view')">
+            <i class="uil uil-estate"></i>
+            <span class="link-name" data-i18n="dashboard">Dashboard</span>
+        </a>
+    </li>
+    <li>
+        <a href="#" onclick="switchView('activity-view')">
+            <i class="uil uil-history"></i>
+            <span class="link-name" data-i18n="activity">Activity</span>
+        </a>
+    </li>
+    <li>
+        <a href="#" onclick="switchView('users-view')">
+            <i class="uil uil-users-alt"></i>
+            <span class="link-name" data-i18n="users">Users</span>
+        </a>
+    </li>
+    <li>
+        <a href="#" onclick="switchView('permissions-view')">
+            <i class="uil uil-shield-check"></i>
+            <span class="link-name" data-i18n="permissions">Permissions</span>
+        </a>
+    </li>
+    <li>
+        <a href="#" onclick="switchView('config-view')">
+            <i class="uil uil-sliders-v-alt"></i>
+            <span class="link-name" data-i18n="config">Config</span>
+        </a>
+    </li>
+</ul>
+
+            <!-- Logout & Theme Toggle -->
+            <ul class="logout">
+    <li>
+        <a href="#" id="openSettingsBtn">
+            <i class="uil uil-setting"></i>
+            <span class="link-name" data-i18n="settings">Settings</span>
+        </a>
+    </li>
+    <li>
+        <a href="#" id="logout">
+            <i class="uil uil-signout"></i>
+            <span class="link-name" data-i18n="logout">Logout</span>
+        </a>
+    </li>
+   
+</ul>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Section -->
+    <section class="dashboard">
+        
+        <!-- Top Navigation Bar -->
+        <div class="top">
+            <i class="uil uil-bars sidebar-toggle"></i>
+
+            <div class="search-box">
+                <i class="uil uil-search"></i>
+                <input type="text" id="searchInput" data-i18n-placeholder="searchLockersPlaceholder" placeholder="Type to search lockers or users...">
+            </div>
+
+            <!-- Unique ID for Navigation Avatar -->
+            <img id="navProfileAvatar" src="images.jpg" alt="Profile Avatar">
+        </div>
+
+        <!-- Dashboard Content Container (Views) -->
+        <div class="dash-content">
+            
+            <!-- 1. Profile View -->
+<div id="profile-view" class="app-view">
+    <h1 data-i18n="yourProfile">Your Profile</h1>
+    <div id="profile" class="profile-card-container">
+        <div class="profile-img-container">
+            <img id="profileAvatar" src="default_user.jpg" alt="Profile Photo">
+        </div>
+        <div class="profile-info">
+            <p>
+                <strong data-i18n="usernameLabel">Username:</strong>
+                <span id="username"></span>
+            </p>
+            <p>
+                <strong data-i18n="emailLabel">Email:</strong>
+                <span id="email"></span>
+            </p>
+            <p>
+                <strong data-i18n="idNumberLabel">ID Number:</strong>
+                <span id="idnumber"></span>
+            </p>
+            <p>
+                <strong data-i18n="positionLabel">Position:</strong>
+                <span id="position"></span>
+            </p>
+
+
+            <div id="phoneQrScanBox" class="phone-qr-box">
+  <button type="button" id="openPhoneQrBtn" class="qr-action-btn primary">
+    <i class="uil uil-qrcode-scan"></i>
+    <span data-i18n="qrScanOtherDeviceBtn">Scan QR to Login Another Device</span>
+  </button>
+  <button type="button" id="stopPhoneQrBtn" class="qr-action-btn danger" style="display: none;">
+    <i class="uil uil-times-circle"></i>
+    <span data-i18n="qrStopCameraBtn">Stop Camera</span>
+  </button>
+  <div id="phoneQrReader" class="phone-qr-reader" style="display: none;"></div>
+</div>
+        </div>
+    </div>
+</div>
+        
+            <!-- 2. Dashboard View (Relays) -->
+            <div id="dashboard-view" class="app-view" style="display: none;">
+                <h1 data-i18n="RelayDashboard">ESP32 Multi-Relay Dashboard</h1>
+                <div id="relayContainer"></div>
+            </div>
+
+            <!-- 3. Activity Log View -->
+            <div id="activity-view" class="app-view" style="display: none;">
+                <h2 data-i18n="Activity">Activity Log</h2>
+                <ul id="logList">
+                    <li>Loading history...</li>
+                </ul>
+                <button id="exportBtn">Export Logs to CSV</button>
+            </div>
+
+            <!-- 4. User List View -->
+            <div id="users-view" class="app-view" style="display: none;">
+    <h1 data-i18n="userList">User List</h1>
+    <p class="view-description" data-i18n="usersDescription">Manage and search your registered locker users here.</p>
+    
+    <div class="user-table-container">
+        <table id="userTable">
+            <thead>
+                <tr>
+                    <th data-i18n="displayNameCol">Display Name</th>
+                    <th data-i18n="idNumberCol">ID Number</th>
+                    <th data-i18n="positionCol">Position</th>
+                    <th data-i18n="emailCol">Email</th>
+                </tr>
+            </thead>
+            <tbody id="userTableBody">
+                <tr>
+                    <td colspan="4" style="text-align: center;" data-i18n="loadingUsers">Loading users...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+            <!-- 5. Permissions View -->
+            <div id="permissions-view" class="app-view" style="display: none;">
+    <h1 data-i18n="permissionsTitle">User Permissions</h1>
+    <p class="view-description" data-i18n="permissionsDescription">Configure feature access levels (1 = Allowed, 0 = Restricted) for roles.</p>
+
+    <div class="permissions-container">
+        <div class="add-role-bar">
+            <input
+                type="text"
+                id="newRoleInput"
+                class="add-role-input"
+                data-i18n-placeholder="newRolePlaceholder"
+                placeholder="New position (e.g. Supervisor)"
+            />
+            <button
+                type="button"
+                id="addRoleBtn"
+                class="add-role-btn"
+                data-i18n="addNewRoleBtn"
+            >
+                Add New Role
+            </button>
+        </div>
+
+        <form id="permissionsForm">
+            <div class="table-responsive">
+                <table id="permissionsTable" class="user-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="featureCol">Feature</th>
+                            <th>Staff <span data-i18n="accessSuffix">Access</span></th>
+                            <th>Manager <span data-i18n="accessSuffix">Access</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="permissionsTableBody">
+                        <tr>
+                            <td colspan="3" class="permissions-loading" data-i18n="loadingPermissions">Loading permission matrix...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="permissions-actions">
+                <button type="submit" id="savePermissionsBtn" class="btn-yes" data-i18n="savePermissions">Save Permission Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+            <!-- 6. Config View -->
+            <div id="config-view" class="app-view" style="display: none;">
+    <h1 data-i18n="configViewTitle">Locker Configuration</h1>
+    <p class="view-description" data-i18n="configViewDescription">Manage locker names, image URLs, quantities, and operational states.</p>
+
+    <div id="configContainer" class="config-grid">
+        <!-- Dynamic configuration cards load here -->
+    </div>
+</div>
+
+        </div>
+    </section>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="customModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3 id="modalMessage">Are you sure?</h3>
+            <div class="modal-body-content">
+                <img id="modalLockerImg" src="empty.webp" alt="Locker Item Preview">
+                <div class="modal-input-group">
+                    <label for="modalQuantityInput">Quantity:</label>
+                    <input type="number" id="modalQuantityInput" min="0">
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="modalYes" class="btn-yes">Yes</button>
+                <button id="modalNo" class="btn-no">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Edit Modal -->
+<div id="userEditModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content user-edit-modal-content">
+        <h3 data-i18n="editUserTitle">Edit User Profile</h3>
+        <form id="userEditForm">
+            <input type="hidden" id="editUserId">
+            <div class="modal-avatar-container">
+                <img id="editAvatarPreview" src="default_user.jpg" alt="Avatar Preview">
+            </div>
+            <div class="modal-form-group">
+                <label for="editDisplayName" data-i18n="editDisplayNameLabel">Display Name:</label>
+                <input type="text" id="editDisplayName" required>
+            </div>
+            <div class="modal-form-group">
+                <label for="editPhone" data-i18n="editPhoneLabel">Phone Number:</label>
+                <input type="text" id="editPhone" data-i18n-placeholder="editPhonePlaceholder" placeholder="Enter phone number...">
+            </div>
+            <div class="modal-form-group">
+                <label for="editIdNumber" data-i18n="editIdNumberLabel">ID Number:</label>
+                <input type="text" id="editIdNumber">
+            </div>
+            <div class="modal-form-group">
+                <label for="editPosition" data-i18n="editPositionLabel">Position:</label>
+                <input type="text" id="editPosition">
+            </div>
+            <div class="modal-form-group">
+                <label for="editPhotoURL" data-i18n="editPhotoUrlLabel">Photo URL:</label>
+                <input type="text" id="editPhotoURL" data-i18n-placeholder="editPhotoUrlPlaceholder" placeholder="Paste image link here...">
+            </div>
+            <div class="modal-form-group">
+                <label for="editEmail" data-i18n="editEmailLabel">Email (Read-only):</label>
+                <input type="email" id="editEmail" readonly class="readonly-input">
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" id="saveUserBtn" class="btn-yes" data-i18n="saveUserChanges">Save Changes</button>
+                <button type="button" id="closeUserModal" class="btn-no" data-i18n="cancelBtn">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <!-- Login Pop-up Modal -->
+<div id="loginModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content login-modal-content">
+        <h3 data-i18n="loginModalTitle">Login Account</h3>
+        <form id="loginForm">
+            <div class="modal-form-group">
+                <input type="email" id="loginEmail" data-i18n-placeholder="enterEmailPlaceholder" placeholder="Enter Your Email" required />
+            </div>
+            <div class="modal-form-group">
+                <input type="password" id="loginPassword" data-i18n-placeholder="enterPasswordPlaceholder" placeholder="Enter Your Password" required />
+            </div>
+            <button type="submit" id="loginBtn" class="btn-yes" data-i18n="loginBtn">Login</button>
+        </form>
+        <p class="modal-switch-text">
+            <span data-i18n="noAccountPrompt">Don't have an account?</span>
+            <a href="#" id="showRegisterModal" data-i18n="registerHereLink">Register Here</a>
+        </p>
+
+        <div id="qrLoginBox" class="qr-login-box">
+            <div class="qr-divider">
+                <span data-i18n="qrOrLoginWith">OR</span>
+            </div>
+            <p class="qr-login-hint" data-i18n="qrScanHint">Scan this QR code with your logged-in phone</p>
+            <div id="pcQrCode" class="pc-qr-frame"></div>
+            <div id="qrLoginStatus" class="qr-login-status" data-i18n="qrWaiting">Waiting for scan...</div>
+            <button type="button" id="refreshQrBtn" class="qr-action-btn secondary" data-i18n="qrNewCodeBtn">
+                New QR Code
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Register Pop-up Modal -->
+<div id="registerModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content register-modal-content">
+        <h3 data-i18n="registerModalTitle">Create Account</h3>
+        <form id="registerForm">
+            <div class="modal-form-group">
+                <input type="text" id="regUsername" data-i18n-placeholder="enterUsernamePlaceholder" placeholder="Enter Your Username" required />
+            </div>
+            <div class="modal-form-group">
+                <input type="tel" id="regPhone" data-i18n-placeholder="enterPhonePlaceholder" placeholder="Enter Your Phone Number" required />
+            </div>
+            <div class="modal-form-group">
+                <input type="email" id="regEmail" data-i18n-placeholder="enterEmailPlaceholder" placeholder="Enter Your Email" required />
+            </div>
+            <div class="modal-form-group">
+                <input type="password" id="regPassword" data-i18n-placeholder="enterPasswordPlaceholder" placeholder="Enter Your Password" required />
+            </div>
+            <button type="submit" id="regSubmitBtn" class="btn-yes" data-i18n="registerBtn">Register</button>
+        </form>
+        <p class="modal-switch-text">
+            <span data-i18n="haveAccountPrompt">Already have an account?</span>
+            <a href="#" id="showLoginModal" data-i18n="loginHereLink">Login Here</a>
+        </p>
+    </div>
+</div>
+
+    <!-- Access Denied Warning Modal -->
+    <div id="warningModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <h3 data-i18n="accessDeniedTitle">Access Denied</h3>
+        <p data-i18n="accessDeniedMessage" style="margin: 15px 0; color: var(--text-color);">You do not have permission to access this section.</p>
+        <button id="warningOkBtn" class="btn-yes" data-i18n="okBtn">OK</button>
+    </div>
+</div>
+
+    <!-- Settings Modal -->
+<div id="settingsModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content settings-modal-content">
+        <h3 data-i18n="settingsTitle">Settings</h3>
+
+        <div class="settings-form-group">
+            <label for="languageSelect" data-i18n="languageLabel">Language / Ngôn ngữ:</label>
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="vi">Tiếng Việt</option>
+            </select>
+        </div>
+
+        
+        <div class="settings-form-group">
+    <label for="darkModeSelect" data-i18n="darkModeLabel">Dark Mode:</label>
+    <select id="darkModeSelect">
+        <option value="off" data-i18n="darkModeOff">Off</option>
+        <option value="on" data-i18n="darkModeOn">On</option>
+    </select>
+</div>
+
+<div class="settings-modal-actions">
+            <button type="button" id="closeSettingsBtn" class="settings-close-btn" data-i18n="close">Close</button>
+        </div>
+
+    </div>    
+</div>
+    <!-- Bottom-Right ESP32 Status Notifications -->
+    <div id="espToastContainer" class="esp-toast-container" aria-live="polite"></div>
+
+
+
+    <!-- JavaScript Files -->
+    <script type="module" src="setting.js"></script>
+    <script type="module" src="profile.js"></script>
+    <script type="module" src="dashboard.js"></script>
+    <script type="module" src="users.js"></script>
+    <script type="module" src="config.js"></script>
+    <script type="module" src="permissions.js"></script>
+    <script type="module" src="esp-notify.js"></script>
+
+    <!-- View Switcher Script with Realtime Database Permission Check & Warning Popup -->
+    <script type="module">
+        import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+
+        const viewFeatureMap = {
+            'profile-view': 'profile',
+            'dashboard-view': 'dashboard',
+            'activity-view': 'activity',
+            'users-view': 'users',
+            'permissions-view': 'permission',
+            'config-view': 'config'
+        };
+
+        window.switchView = async function(viewId) {
+            const featureKey = viewFeatureMap[viewId];
+
+            if (featureKey) {
+                const auth = getAuth();
+                const user = auth.currentUser;
+
+                if (user) {
+                    try {
+                        const db = getFirestore();
+                        const rtdb = getDatabase();
+
+                        const userDoc = await getDoc(doc(db, "users", user.uid));
+                        if (userDoc.exists()) {
+                            const position = (userDoc.data().position || "staff").toLowerCase();
+                            
+                            const permSnap = await get(ref(rtdb, `roles/${position}/${featureKey}`));
+                            const accessLevel = permSnap.exists() ? Number(permSnap.val()) : 1;
+
+                            if (accessLevel !== 1) {
+                                document.getElementById("warningModal").style.display = "flex";
+                                return; // Block view switching
+                            }
+                        }
+                    } catch (error) {
+                        console.error("Permission check failed:", error);
+                    }
+                }
+            }
+
+            // Perform view switch
+            document.querySelectorAll('.app-view').forEach(view => {
+                view.style.display = 'none';
+            });
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.style.display = 'block';
+            }
+        };
+
+        // When user clicks OK on the warning modal, hide it and return to Profile view
+        document.getElementById("warningOkBtn").addEventListener("click", () => {
+            document.getElementById("warningModal").style.display = "none";
+            
+            // Switch back to profile view directly without triggering permission checks again
+            document.querySelectorAll('.app-view').forEach(view => {
+                view.style.display = 'none';
+            });
+            const profileView = document.getElementById('profile-view');
+            if (profileView) {
+                profileView.style.display = 'block';
+            }
+        });
+    </script>
+
+    <!-- Right before </body> -->
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch((err) => {
+                console.error("Service worker registration failed:", err);
+            });
+        });
+    }
+</script>
+
+<!-- Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
 </body>
 </html>

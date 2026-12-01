@@ -1,0 +1,22 @@
+{
+    "name": "Smart Locker Dashboard",
+    "short_name": "Locker Admin",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#262627",
+    "theme_color": "#8383f8",
+    "icons": [
+        {
+            "src": "icon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
