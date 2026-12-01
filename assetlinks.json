@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.esp32locker.twa",
+        "sha256_cert_fingerprints": ["D0:61:E4:7D:B1:B6:75:5E:11:88:FE:BC:BA:FA:82:1E:58:A6:87:55:3A:A9:15:B6:90:1F:73:B1:42:03:04:8B"]
+      }
+    }]
