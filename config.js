@@ -32,9 +32,9 @@ function loadConfigPanel() {
     if (!configContainer) return;
     configContainer.innerHTML = "";
 
-    for (let i = 1; i <= 11; i++) {
+    for (let i = 1; i <= 66; i++) {
         const relayKey = `relay${i}`;
-        const relayRef = ref(db, relayKey);
+        const relayRef = ref(db, `relays/${relayKey}`);
 
         const card = document.createElement("div");
         card.className = "config-card";
@@ -155,9 +155,9 @@ function loadConfigPanel() {
                     limit: 10,
                     state: 0,
                     sensor: 0,
-                    status: "EMPTY"
+                    status: "INACTIVE"
                 }).catch((err) => {
-                    console.error(`Failed to initialize ${relayKey}:`, err);
+                    console.error(`Failed to initialize relays/${relayKey}:`, err);
                 });
             }
         });

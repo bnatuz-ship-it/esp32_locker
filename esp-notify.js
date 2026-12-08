@@ -126,7 +126,7 @@ function initEspStateWatchers() {
 
     for (let i = 1; i <= 11; i++) {
         const relayKey = `relay${i}`;
-        const relayRef = ref(db, relayKey);
+        const relayRef = ref(db, `relays/${relayKey}`);
         let prevState = null;
 
         const unsubscribe = onValue(
@@ -155,7 +155,7 @@ function initEspStateWatchers() {
                 }
             },
             (error) => {
-                console.error(`Error watching ${relayKey}:`, error);
+                console.error(`Error watching relays/${relayKey}:`, error);
             }
         );
 

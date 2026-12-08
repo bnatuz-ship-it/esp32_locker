@@ -67,13 +67,12 @@ function showConfirmModal(message, imageUrl, maxAllowedQty, infoText = "") {
         const inputEl = document.getElementById("modalQuantityInput");
         const yesBtn = document.getElementById("modalYes");
         const noBtn = document.getElementById("modalNo");
-        
 
         if (!modal) {
             resolve({ confirmed: false, quantity: 1 });
             return;
         }
-        
+
         const infoEl = ensureModalInfoElement(modal);
         msgEl.textContent = message;
 
@@ -82,9 +81,11 @@ function showConfirmModal(message, imageUrl, maxAllowedQty, infoText = "") {
         }
 
         if (infoEl) {
-            const trimmedInfo = typeof infoText === "string" ? infoText.trim() : "";
-            infoEl.textContent = trimmedInfo;
-            infoEl.style.display = trimmedInfo ? "block" : "none";
+            const formattedInfo = typeof infoText === "string"
+                ? infoText.replace(/\\n/g, "\n").trim()
+                : "";
+            infoEl.textContent = formattedInfo;
+            infoEl.style.display = formattedInfo ? "block" : "none";
         }
 
         if (inputEl) {
@@ -133,7 +134,7 @@ function initializeDashboard() {
     relayContainer.innerHTML = "";
     cardRefreshers.length = 0;
 
-    for (let i = 1; i <= 11; i++) {
+    for (let i = 1; i <= 66; i++) {
         const relayKey = `relay${i}`;
 
         const card = document.createElement("div");
@@ -161,7 +162,7 @@ function initializeDashboard() {
         const borrowBtn = document.getElementById(`borrow-btn-${i}`);
         const returnBtn = document.getElementById(`return-btn-${i}`);
         const imgElement = document.getElementById(`img-${i}`);
-        const relayRef = ref(db, relayKey);
+        const relayRef = ref(db, `relays/${relayKey}`);
 
         let currentState = 0;
         let currentName = `Locker ${i}`;
