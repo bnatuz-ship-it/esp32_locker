@@ -51,6 +51,11 @@ function loadConfigPanel() {
             </div>
 
             <div class="config-form-group">
+                <label for="config-info-${i}" data-i18n="configInfoLabel">${t("configInfoLabel", "Tool Info / Specs:")}</label>
+                <textarea id="config-info-${i}" rows="3" data-i18n-placeholder="configInfoPlaceholder" placeholder="${t("configInfoPlaceholder", "Enter tool specifications (press Enter for new lines)...")}" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--panel-color); color: var(--text-color); font-size: 0.9rem; font-family: inherit; resize: vertical; outline: none;"></textarea>
+            </div>
+
+            <div class="config-form-group">
                 <label for="config-image-${i}" data-i18n="configImageUrlLabel">${t("configImageUrlLabel", "Image URL:")}</label>
                 <input type="text" id="config-image-${i}" data-i18n-placeholder="configImageUrlPlaceholder" placeholder="${t("configImageUrlPlaceholder", "Paste image link...")}">
             </div>
@@ -99,6 +104,7 @@ function loadConfigPanel() {
         configContainer.appendChild(card);
 
         const nameInput = document.getElementById(`config-name-${i}`);
+        const infoInput = document.getElementById(`config-info-${i}`);
         const imageInput = document.getElementById(`config-image-${i}`);
         const qtyInput = document.getElementById(`config-qty-${i}`);
         const limitInput = document.getElementById(`config-limit-${i}`);
@@ -114,6 +120,7 @@ function loadConfigPanel() {
             if (snapshot.exists()) {
                 const val = snapshot.val();
                 const name = val.name || `Locker ${i}`;
+                const info = typeof val.info === "string" ? val.info.replace(/\\n/g, "\n") : "";
                 const imageUrl = val.imageUrl || "";
                 const quantity = val.quantity !== undefined ? val.quantity : 0;
                 const limit = val.limit !== undefined ? val.limit : 10;
@@ -123,6 +130,7 @@ function loadConfigPanel() {
                 const status = isInactive ? "INACTIVE" : (quantity > 0 ? "READY" : "EMPTY");
 
                 if (document.activeElement !== nameInput) nameInput.value = name;
+                if (document.activeElement !== infoInput) infoInput.value = info;
                 if (document.activeElement !== imageInput) {
                     imageInput.value = imageUrl;
                     imgPreview.src = imageUrl ? imageUrl : "empty.webp";
@@ -141,6 +149,7 @@ function loadConfigPanel() {
             } else {
                 set(relayRef, {
                     name: `Locker ${i}`,
+                    info: "",
                     imageUrl: "",
                     quantity: 0,
                     limit: 10,
@@ -182,6 +191,7 @@ function loadConfigPanel() {
         // Save button action
         saveBtn.addEventListener("click", async () => {
             const newName = nameInput.value.trim() || `Locker ${i}`;
+            const newInfo = infoInput.value.trim();
             const newImage = imageInput.value.trim();
             const newLimit = Math.max(1, parseInt(limitInput.value) || 1);
             let newQty = Math.max(0, parseInt(qtyInput.value) || 0);
@@ -195,6 +205,7 @@ function loadConfigPanel() {
 
             const payload = {
                 name: newName,
+                info: newInfo,
                 imageUrl: newImage,
                 quantity: newQty,
                 limit: newLimit,

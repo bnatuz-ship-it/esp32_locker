@@ -1716,3 +1716,16 @@ nav.close ~ .dashboard .top {
         transform: translateY(0) scale(1);
     }
 }
+
+#customModal .modal-locker-info {
+    margin: 10px 0 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(148, 163, 184, 0.14);
+    border-left: 3px solid #6366f1;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--text-color, #1e293b);
+    white-space: pre-line;
+    text-align: left;
+}

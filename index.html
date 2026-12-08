@@ -21,9 +21,9 @@
     <nav>
         <div class="logo-name">
             <div class="logo-image">
-                <img src="images.jpg" alt="Logo">
+                <img src="icon.jpg" alt="Logo">
             </div>
-            <span class="logo_name">CodingLab</span>
+            <span class="logo_name">SmartCabinet</span>
         </div>
 
         <div class="menu-items">
@@ -409,83 +409,15 @@
     <script type="module" src="setting.js"></script>
     <script type="module" src="profile.js"></script>
     <script type="module" src="dashboard.js"></script>
+    <script type="module" src="activity.js"></script>
     <script type="module" src="users.js"></script>
-    <script type="module" src="config.js"></script>
     <script type="module" src="permissions.js"></script>
+    <script type="module" src="config.js"></script>
     <script type="module" src="esp-notify.js"></script>
+    <script type="module" src="view-switcher.js"></script>
 
-    <!-- View Switcher Script with Realtime Database Permission Check & Warning Popup -->
-    <script type="module">
-        import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
-        import { getAuth } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
-        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
-
-        const viewFeatureMap = {
-            'profile-view': 'profile',
-            'dashboard-view': 'dashboard',
-            'activity-view': 'activity',
-            'users-view': 'users',
-            'permissions-view': 'permission',
-            'config-view': 'config'
-        };
-
-        window.switchView = async function(viewId) {
-            const featureKey = viewFeatureMap[viewId];
-
-            if (featureKey) {
-                const auth = getAuth();
-                const user = auth.currentUser;
-
-                if (user) {
-                    try {
-                        const db = getFirestore();
-                        const rtdb = getDatabase();
-
-                        const userDoc = await getDoc(doc(db, "users", user.uid));
-                        if (userDoc.exists()) {
-                            const position = (userDoc.data().position || "staff").toLowerCase();
-                            
-                            const permSnap = await get(ref(rtdb, `roles/${position}/${featureKey}`));
-                            const accessLevel = permSnap.exists() ? Number(permSnap.val()) : 1;
-
-                            if (accessLevel !== 1) {
-                                document.getElementById("warningModal").style.display = "flex";
-                                return; // Block view switching
-                            }
-                        }
-                    } catch (error) {
-                        console.error("Permission check failed:", error);
-                    }
-                }
-            }
-
-            // Perform view switch
-            document.querySelectorAll('.app-view').forEach(view => {
-                view.style.display = 'none';
-            });
-            const target = document.getElementById(viewId);
-            if (target) {
-                target.style.display = 'block';
-            }
-        };
-
-        // When user clicks OK on the warning modal, hide it and return to Profile view
-        document.getElementById("warningOkBtn").addEventListener("click", () => {
-            document.getElementById("warningModal").style.display = "none";
-            
-            // Switch back to profile view directly without triggering permission checks again
-            document.querySelectorAll('.app-view').forEach(view => {
-                view.style.display = 'none';
-            });
-            const profileView = document.getElementById('profile-view');
-            if (profileView) {
-                profileView.style.display = 'block';
-            }
-        });
-    </script>
-
-    <!-- Right before </body> -->
-<script>
+    <!-- Progressive Web App (PWA) -->
+    <script>
     if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
             navigator.serviceWorker.register("./sw.js").catch((err) => {
@@ -493,11 +425,11 @@
             });
         });
     }
-</script>
+    </script>
 
-<!-- Libraries -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 </body>
 </html>
