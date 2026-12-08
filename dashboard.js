@@ -124,6 +124,7 @@ function showConfirmModal(message, imageUrl, maxAllowedQty, infoText = "") {
 
 // ==========================================
 // 2. Initialize Locker Grid & Realtime Logic
+//             <p><span class="lbl-turn">${t("turn")}</span>: <span id="turn-${i}">${t("offline")}</span></p>
 // ==========================================
 function initializeDashboard() {
     if (!relayContainer || dashboardInitialized) return;
@@ -140,7 +141,7 @@ function initializeDashboard() {
         card.innerHTML = `
             <img id="img-${i}" src="empty.webp" alt="Locker Item">
             <h3 id="name-title-${i}">Locker ${i}</h3>
-            <p><span class="lbl-turn">${t("turn")}</span>: <span id="turn-${i}">${t("offline")}</span></p>
+
             <p><span class="lbl-status">${t("status")}</span>: <span id="status-${i}">${t("offline")}</span></p>
             <p><span class="lbl-qty">${t("quantity")}</span>: <span id="quantity-${i}">0</span></p>
             <div class="relay-buttons" style="display: flex; gap: 8px; justify-content: center; margin-top: 10px;">
