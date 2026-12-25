@@ -1,0 +1,251 @@
+/* ==========================================================================
+   css/profile.css
+   --------------------------------------------------------------------------
+   Purpose:
+     Styles for the Profile view card (`.profile-card-container`), avatar
+     framing, account details layout, and the Currently Borrowed Tools
+     inventory section (`.borrowed-tools-section`).
+
+   Load Order:
+     Load AFTER `tokens.css`, `shell.css`, and `components.css`.
+   ========================================================================== */
+
+/* ==========================================
+   Profile Summary Card
+   ========================================== */
+.profile-card-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: var(--panel-color);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    max-width: 900px;
+    width: 100%;
+    margin: 20px auto;
+    box-shadow: var(--shadow);
+}
+
+.profile-img-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.profile-img-container img {
+    width: 160px;
+    height: 160px;
+    min-width: 160px;
+    min-height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+    flex-shrink: 0;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.profile-info p {
+    font-size: 20px;
+    color: var(--text-color);
+    margin: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.45;
+}
+
+/* ==========================================
+   Currently Borrowed Tools (Active Loans)
+   ========================================== */
+.borrowed-tools-section {
+    background: var(--panel-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px 28px;
+    max-width: 900px;
+    width: 100%;
+    margin: 20px auto;
+    box-shadow: var(--shadow);
+}
+
+.borrowed-tools-section h3 {
+    margin: 0 0 16px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.borrowed-tools-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.borrowed-tool-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 10px;
+    background: var(--panel-color);
+    transition: var(--tran-03);
+}
+
+.borrowed-tool-item:hover {
+    border-color: var(--primary-color);
+    background-color: rgba(131, 131, 248, 0.04);
+}
+
+.borrowed-tool-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    flex: 1;
+}
+
+.borrowed-tool-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    background: var(--border-color);
+    flex-shrink: 0;
+}
+
+.borrowed-tool-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.borrowed-tool-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.borrowed-tool-sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    font-size: 0.86rem;
+    color: var(--black-light-color);
+}
+
+.borrowed-tool-qty {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(131, 131, 248, 0.14);
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.borrowed-return-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #27ae60;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: var(--tran-03);
+}
+
+.borrowed-return-btn:hover:not(:disabled) {
+    background-color: #219653;
+}
+
+.borrowed-return-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.borrowed-tools-empty {
+    text-align: center;
+    padding: 24px 12px;
+    font-size: 0.95rem;
+    color: var(--black-light-color);
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+}
+
+/* ==========================================
+   Responsive Breakpoints
+   ========================================== */
+@media (max-width: 768px) {
+    .profile-card-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+        padding: 20px 14px;
+        width: 100%;
+    }
+
+    .profile-img-container img {
+        width: 100px;
+        height: 100px;
+        min-width: 100px;
+        min-height: 100px;
+    }
+
+    .profile-info {
+        width: 100%;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .profile-info p {
+        font-size: 16px;
+        width: 100%;
+    }
+
+    .borrowed-tools-section {
+        padding: 18px 14px;
+    }
+
+    .borrowed-tool-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .borrowed-return-btn {
+        width: 100%;
+    }
+}

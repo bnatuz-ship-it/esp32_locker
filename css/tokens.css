@@ -1,0 +1,88 @@
+/* ==========================================================================
+   css/tokens.css
+   --------------------------------------------------------------------------
+   Purpose:
+     Foundational design tokens, global reset, locale font switching, theme
+     variables, and base document/heading styles for the single-shell admin
+     dashboard.
+
+   Load Order:
+     Must be loaded FIRST (before shell.css, components.css, and view CSS
+     files) so custom properties and base resets are available everywhere.
+
+   Notes & Maintenance:
+     - Light theme is defined on :root; dark theme overrides live on body.dark.
+     - Keep view-specific layouts and component rules out of this file.
+     - When Vietnamese (`vi`) is active via `lang` or `.lang-vi`, form controls
+       and body text switch from Poppins to Times New Roman.
+     - `overflow-x: hidden` on html/body prevents horizontal page shift during
+       sidebar transitions; inspect child containers if anything clips.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* Global reset: normalize spacing and box sizing across all views */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Locale typography override: use Times New Roman when Vietnamese is active */
+html[lang="vi"],
+html[lang="vi"] body,
+html[lang="vi"] input,
+html[lang="vi"] button,
+html[lang="vi"] select,
+html[lang="vi"] textarea,
+body.lang-vi,
+body.lang-vi input,
+body.lang-vi button,
+body.lang-vi select,
+body.lang-vi textarea {
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* Light theme tokens (default) */
+:root {
+    --primary-color: #8383f8;
+    --panel-color: #f9f9ff;
+    --text-color: #000000;
+    --black-light-color: #928d8d;
+    --border-color: #e4e9f7;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    /* Shared transition timing tokens */
+    --tran-03: all 0.3s ease;
+    --tran-04: all 0.4s ease;
+    --tran-05: all 0.5s ease;
+}
+
+/* Dark theme token overrides (toggled via body.dark) */
+body.dark {
+    --primary-color: #3a3a3a;
+    --panel-color: #262627;
+    --text-color: #CCC;
+    --black-light-color: #928d8d;
+    --border-color: #707070;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Base document boundaries */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--panel-color);
+    color: var(--text-color);
+}
+
+/* Shared section headings */
+h1,
+h2 {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}

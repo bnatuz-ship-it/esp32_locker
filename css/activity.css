@@ -1,0 +1,331 @@
+/* ==========================================================================
+   css/activity.css
+   --------------------------------------------------------------------------
+   Purpose:
+     Styles for the Activity Log view: filter tabs bar (`#logControlsBar`,
+     `.log-filter-tabs`, `#exportBtn`), log entries list (`#logList`,
+     `.log-item`, action badges), and multi-page pagination controls
+     (`.log-pagination-bar`, `#logPrevPageBtn`, `#logNextPageBtn`,
+     `#logLoadMoreBtn`).
+
+   Load Order:
+     Load AFTER `tokens.css`, `shell.css`, and `components.css`.
+
+   Notes & Maintenance:
+     - `#logControlsBar`, `#logList`, and `.log-pagination-bar` share the
+       same `max-width` (`1120px`) and horizontal centering so the toolbar,
+       list box, and pagination bar stay aligned.
+     - `#exportBtn` is moved inside `#logControlsBar` by `activity.js` so it
+       sits flush right on desktop and stacks cleanly below `640px`.
+     - `!important` on `.log-badge` and `.log-user`/`.log-qty`/`.log-time`/
+       `.log-empty-item` prevents `.app-view span` in `shell.css` from
+       overriding badge or muted metadata colors.
+   ========================================================================== */
+
+/* ==========================================
+   Filter Tabs & Export Toolbar
+   ========================================== */
+#logControlsBar,
+.log-controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto 14px auto;
+}
+
+.log-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.log-filter-btn {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--panel-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--tran-03);
+}
+
+.log-filter-btn:hover {
+    border-color: var(--primary-color);
+}
+
+.log-filter-btn.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+.log-search-input {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--panel-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    min-width: 220px;
+    flex: 1 1 220px;
+    max-width: 340px;
+    outline: none;
+}
+
+.log-search-input:focus {
+    border-color: var(--primary-color);
+}
+
+#exportBtn,
+#logControlsBar #exportBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: var(--tran-03);
+}
+
+#exportBtn:hover,
+#logControlsBar #exportBtn:hover {
+    opacity: 0.85;
+}
+
+#exportBtn.is-disabled,
+#exportBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   Activity Log List & Entries
+   ========================================== */
+#logList {
+    list-style: none;
+    background: var(--panel-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto 12px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: var(--tran-05);
+}
+
+.log-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-left-width: 4px;
+    border-radius: 8px;
+    background: var(--panel-color);
+}
+
+.log-item-borrow {
+    border-left-color: #27ae60;
+}
+
+.log-item-return {
+    border-left-color: #3498db;
+}
+
+.log-item-other {
+    border-left-color: var(--black-light-color);
+}
+
+.log-item-main,
+.log-item-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.log-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fff !important;
+}
+
+.log-badge-borrow {
+    background-color: #27ae60;
+}
+
+.log-badge-return {
+    background-color: #2980b9;
+}
+
+.log-badge-other {
+    background-color: #7f8c8d;
+}
+
+.log-locker {
+    color: var(--text-color);
+    font-size: 0.98rem;
+}
+
+.log-user,
+.log-qty,
+.log-time {
+    font-size: 0.88rem;
+    color: var(--black-light-color) !important;
+}
+
+.log-empty-item {
+    text-align: center;
+    padding: 16px;
+    color: var(--black-light-color) !important;
+}
+
+/* ==========================================
+   Pagination & Load Older Controls
+   ========================================== */
+.log-pagination-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1120px;
+    margin: 12px auto 0 auto;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--panel-color);
+}
+
+.log-pagination-nav,
+.log-pagination-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.log-page-btn,
+.log-load-more-btn {
+    appearance: none;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+}
+
+.log-page-btn {
+    background: var(--panel-color);
+    color: var(--text-color);
+}
+
+.log-page-btn:hover:not(:disabled) {
+    background: rgba(99, 102, 241, 0.12);
+    border-color: #6366f1;
+    color: #4f46e5;
+}
+
+.log-page-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.log-load-more-btn {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.log-load-more-btn:hover:not(:disabled) {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.log-load-more-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.log-page-btn:disabled,
+.log-load-more-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.log-page-info,
+.log-loaded-info {
+    font-size: 0.85rem;
+    color: var(--black-light-color);
+    font-variant-numeric: tabular-nums;
+}
+
+body.dark .log-page-btn:hover:not(:disabled) {
+    background: rgba(99, 102, 241, 0.25);
+    border-color: #818cf8;
+    color: #c7d2fe;
+}
+
+/* ==========================================
+   Activity Responsive Breakpoints
+   ========================================== */
+@media (max-width: 640px) {
+    #logControlsBar,
+    .log-controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #exportBtn,
+    #logControlsBar #exportBtn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 560px) {
+    .log-pagination-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .log-pagination-nav,
+    .log-pagination-meta {
+        justify-content: space-between;
+    }
+
+    .log-load-more-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+

@@ -1,0 +1,52 @@
+/* ==========================================================================
+   css/users.css
+   --------------------------------------------------------------------------
+   Purpose:
+     Styles for the Users directory table view (`.user-table-container`,
+     `#userTable`) used by `users.js`.
+
+   Load Order:
+     Load AFTER `tokens.css`, `shell.css`, and `components.css`.
+
+   Notes & Maintenance:
+     - `users.js` currently applies some inline `padding` and `border-bottom`
+       styles on `#userTableBody tr` and `td`; move those into this file over
+       time if you want all table styling in one place.
+   ========================================================================== */
+
+.user-table-container {
+    margin-top: 20px;
+    width: 100%;
+    overflow-x: auto;
+    background: var(--panel-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+#userTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    color: var(--text-color);
+}
+
+#userTable th,
+#userTable td {
+    padding: 12px 16px;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+#userTable thead tr {
+    border-bottom: 2px solid var(--border-color);
+    background-color: var(--panel-color);
+}
+
+#userTable tbody tr {
+    cursor: pointer;
+}
+
+#userTable tbody tr:hover {
+    background-color: rgba(131, 131, 248, 0.05);
+}
