@@ -1,0 +1,339 @@
+/* ==========================================================================
+   css/shell.css
+   --------------------------------------------------------------------------
+   Purpose:
+     Persistent single-shell layout rules: fixed collapsible sidebar (`nav`),
+     fixed top header bar (`.dashboard .top`, `#searchInput`, avatar), main
+     content wrapper (`.dashboard`), view container (`.app-view`), and
+     shell-level responsive/landscape breakpoints.
+
+   Load Order:
+     Load AFTER `tokens.css` and BEFORE view-specific CSS files so sidebar
+     width/offset transitions apply consistently across all views.
+
+   Notes & Maintenance:
+     - Sidebar collapse state uses `nav.close`; sibling offsets rely on
+       `nav.close ~ .dashboard` and `nav.close ~ .dashboard .top`.
+     - `.app-view p, .app-view span` sets a baseline text color for views,
+       so keep colored badges/statuses (like `.log-badge` or `.status-on`)
+       more specific or explicitly scoped in their own CSS files.
+     - Mobile rules (`<= 768px`) invert the drawer behavior (`nav` starts
+       compact at `73px` and expands when `.close` is toggled).
+   ========================================================================== */
+
+/* ==========================================
+   Sidebar Navigation
+   ========================================== */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 250px;
+    background: var(--panel-color);
+    padding: 10px 14px;
+    border-right: 1px solid var(--border-color);
+    transition: var(--tran-05);
+    z-index: 100;
+}
+
+nav.close {
+    width: 73px;
+}
+
+nav .logo-name {
+    display: flex;
+    align-items: center;
+}
+
+nav .logo-image {
+    display: flex;
+    justify-content: center;
+    min-width: 45px;
+}
+
+nav .logo-image img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+nav .logo-name .logo_name {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-left: 10px;
+    white-space: nowrap;
+    transition: var(--tran-05);
+}
+
+nav.close .logo_name {
+    opacity: 0;
+    pointer-events: none;
+}
+
+nav .menu-items {
+    margin-top: 24px;
+    height: calc(100% - 74px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.menu-items li {
+    list-style: none;
+}
+
+.menu-items li a {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    text-decoration: none;
+    color: var(--text-color);
+    position: relative;
+}
+
+.nav-links li a:hover:before,
+.logout li a:hover:before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+    background: var(--primary-color);
+}
+
+body.dark .nav-links li a:hover:before,
+body.dark .logout li a:hover:before {
+    background-color: var(--text-color);
+}
+
+.menu-items li a i {
+    font-size: 24px;
+    min-width: 45px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--black-light-color);
+}
+
+.menu-items li a .link-name {
+    color: var(--black-light-color);
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: var(--tran-05);
+}
+
+nav.close li a .link-name {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.nav-links li a:hover i,
+.nav-links li a:hover .link-name,
+.logout li a:hover i,
+.logout li a:hover .link-name {
+    color: var(--primary-color);
+}
+
+body.dark .nav-links li a:hover i,
+body.dark .nav-links li a:hover .link-name,
+body.dark .logout li a:hover i,
+body.dark .logout li a:hover .link-name {
+    color: var(--text-color);
+}
+
+/* ==========================================
+   Main Panel Layout & Top Header Bar
+   ========================================== */
+.dashboard {
+    background-color: var(--panel-color);
+    position: relative;
+    left: 250px;
+    min-height: 100vh;
+    height: auto;
+    width: calc(100% - 250px);
+    max-width: calc(100% - 250px);
+    padding: 10px 14px;
+    transition: var(--tran-05);
+    overflow-x: hidden;
+}
+
+nav.close ~ .dashboard {
+    left: 73px;
+    width: calc(100% - 73px);
+    max-width: calc(100% - 73px);
+}
+
+.dashboard .top {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    display: flex;
+    width: calc(100% - 250px);
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: var(--panel-color);
+    transition: var(--tran-05);
+    z-index: 99;
+}
+
+nav.close ~ .dashboard .top {
+    left: 73px;
+    width: calc(100% - 73px);
+}
+
+.dashboard .top .sidebar-toggle {
+    color: var(--text-color);
+    font-size: 26px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.dashboard .top .search-box {
+    position: relative;
+    height: 45px;
+    max-width: 600px;
+    width: 100%;
+    min-width: 0;
+    margin: 0 20px;
+}
+
+.top .search-box input {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    border: 1px solid var(--border-color);
+    background-color: var(--panel-color);
+    padding: 0 16px 0 44px;
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+    border-radius: 6px;
+}
+
+.top .search-box i {
+    position: absolute;
+    left: 14px;
+    font-size: 22px;
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--black-light-color);
+}
+
+.top img {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.dashboard .dash-content {
+    padding-top: 70px;
+    width: 100%;
+}
+
+/* Shared view wrapper baseline */
+.app-view {
+    width: 100%;
+    max-width: 100%;
+}
+
+.app-view p,
+.app-view span {
+    color: var(--text-color);
+}
+
+/* ==========================================
+   Shell Responsive & Landscape Breakpoints
+   ========================================== */
+@media (max-width: 768px) {
+    nav {
+        width: 73px;
+        padding: 10px 8px;
+    }
+
+    nav .logo_name,
+    nav li a .link-name {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    nav.close {
+        width: 220px;
+        box-shadow: 4px 0 16px rgba(0, 0, 0, 0.25);
+    }
+
+    nav.close .logo_name,
+    nav.close li a .link-name {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .dashboard {
+        left: 73px;
+        width: calc(100% - 73px);
+        max-width: calc(100% - 73px);
+        padding: 10px;
+    }
+
+    .dashboard .top {
+        left: 73px;
+        width: calc(100% - 73px);
+        padding: 10px;
+    }
+
+    nav.close ~ .dashboard {
+        left: 220px;
+        width: calc(100% - 220px);
+        max-width: calc(100% - 220px);
+    }
+
+    nav.close ~ .dashboard .top {
+        left: 220px;
+        width: calc(100% - 220px);
+    }
+
+    .dashboard .top .search-box {
+        margin: 0 10px;
+        height: 40px;
+    }
+}
+
+/* Compact spacing for sideways phones (short landscape viewport) */
+@media (max-height: 480px) and (orientation: landscape) {
+    nav {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    nav .menu-items {
+        margin-top: 10px;
+        height: calc(100% - 54px);
+        gap: 2px;
+    }
+
+    .menu-items li a {
+        height: 34px;
+    }
+
+    .menu-items li a i {
+        font-size: 19px;
+        min-width: 40px;
+    }
+
+    .menu-items li a .link-name {
+        font-size: 15px;
+    }
+}
